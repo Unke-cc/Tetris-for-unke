@@ -37,7 +37,8 @@ body {
     justify-content: flex-start;
     min-height: 100vh;
     margin: 0;
-    overflow: hidden;
+    overflow-x: hidden;
+    overflow-y: auto;
     position: relative;
     padding-top: 20px;
 }
@@ -73,42 +74,42 @@ h1 {
 /* 游戏标题区域 */
 .game-title {
     text-align: center;
-    margin-bottom: clamp(20px, 4vw, 40px);
+    margin-bottom: clamp(8px, 2vw, 16px);
     z-index: 10;
 }
 
 .game-title .subtitle {
-    margin: 10px 0 0 0;
-    font-size: clamp(0.9rem, 2vw, 1.2rem);
+    margin: 4px 0 0 0;
+    font-size: clamp(0.8rem, 1.6vw, 1rem);
     color: rgba(255, 255, 255, 0.7);
     font-weight: 300;
-    letter-spacing: 2px;
+    letter-spacing: 1px;
 }
 
 .tetris-logo {
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: clamp(2px, 0.5vw, 8px);
-    margin-bottom: 10px;
+    gap: clamp(2px, 0.4vw, 6px);
+    margin-bottom: 6px;
     font-family: 'Orbitron', monospace;
     font-weight: 900;
 }
 
 .tetris-letter {
     display: inline-block;
-    width: clamp(40px, 8vw, 80px);
-    height: clamp(40px, 8vw, 80px);
+    width: clamp(28px, 6vw, 56px);
+    height: clamp(28px, 6vw, 56px);
     background: linear-gradient(135deg, #58a6ff 0%, #7c3aed 100%);
     color: white;
-    font-size: clamp(1.2rem, 4vw, 2.5rem);
+    font-size: clamp(0.9rem, 3vw, 1.8rem);
     font-weight: 900;
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: 8px;
-    box-shadow: 
-        0 4px 8px rgba(0, 0, 0, 0.3),
+    border-radius: 6px;
+    box-shadow:
+        0 3px 6px rgba(0, 0, 0, 0.3),
         inset 0 1px 0 rgba(255, 255, 255, 0.3),
         inset 0 -1px 0 rgba(0, 0, 0, 0.2);
     border: 2px solid rgba(255, 255, 255, 0.2);
@@ -179,56 +180,19 @@ h1 {
 }
 
 @media (max-width: 768px) {
-    body {
-        padding-top: 10px;
-    }
-    
-    .game-title {
-        margin-bottom: clamp(15px, 3vw, 25px);
-    }
-    
-    .game-title .subtitle {
-        font-size: clamp(0.7rem, 1.5vw, 0.9rem);
-        letter-spacing: 1px;
-    }
-    
-    .tetris-logo {
-        gap: clamp(1px, 0.3vw, 4px);
-        margin-bottom: 8px;
-    }
-    
-    .tetris-letter {
-        width: clamp(30px, 6vw, 50px);
-        height: clamp(30px, 6vw, 50px);
-        font-size: clamp(0.8rem, 3vw, 1.5rem);
-        border-radius: 6px;
-    }
+    body { padding-top: 8px; }
+    .game-title { margin-bottom: clamp(6px, 2vw, 12px); }
+    .game-title .subtitle { font-size: clamp(0.7rem, 1.4vw, 0.85rem); }
+    .tetris-logo { gap: clamp(1px, 0.3vw, 4px); margin-bottom: 6px; }
+    .tetris-letter { width: clamp(26px, 5.5vw, 44px); height: clamp(26px, 5.5vw, 44px); font-size: clamp(0.75rem, 2.6vw, 1.3rem); border-radius: 5px; }
 }
 
 /* 大屏幕标题优化 */
 @media (min-width: 1400px) {
-    body {
-        padding-top: 30px;
-    }
-    
-    .game-title {
-        margin-bottom: clamp(30px, 5vw, 50px);
-    }
-    
-    .game-title .subtitle {
-        font-size: clamp(1.1rem, 2.2vw, 1.4rem);
-        letter-spacing: 3px;
-    }
-    
-    .tetris-logo {
-        margin-bottom: 15px;
-    }
-    
-    h1 {
-        font-size: clamp(2.5rem, 3.5vw, 4rem);
-        margin-bottom: 40px;
-        text-shadow: 0 0 25px rgba(88, 166, 255, 0.6);
-    }
+    body { padding-top: 16px; }
+    .game-title { margin-bottom: clamp(10px, 2.2vw, 18px); }
+    .game-title .subtitle { font-size: clamp(0.9rem, 1.6vw, 1.1rem); letter-spacing: 2px; }
+    .tetris-logo { margin-bottom: 8px; }
 }
 
 @media (min-width: 1920px) {
@@ -866,15 +830,15 @@ h1::after {
     line-height: 1.4;
 }
 
-/* 优化整体布局，防止滚动条 */
+/* 优化整体布局：允许垂直滚动，避免内容被裁剪 */
 body {
-    max-height: 100vh;
-    overflow: hidden;
+    max-height: none;
+    overflow-y: auto;
 }
 
 .tetris-app {
-    max-height: calc(100vh - 40px);
-    overflow: hidden;
+    max-height: none;
+    overflow: visible;
 }
 
 .game-overlay {
@@ -892,7 +856,7 @@ body {
 /* 小屏幕优化 */
 @media (max-height: 600px) {
     .tetris-app {
-        max-height: calc(100vh - 20px);
+        max-height: none;
         padding: clamp(10px, 2vw, 15px);
     }
     
@@ -908,7 +872,7 @@ body {
 
 @media (max-height: 480px) {
     .tetris-app {
-        max-height: 100vh;
+        max-height: none;
         padding: clamp(5px, 1vw, 10px);
     }
     
